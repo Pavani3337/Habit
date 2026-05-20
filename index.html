@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Habit Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔥 Smart Habit Tracker</h1>
+
+<!-- ADD HABIT -->
+<div class="addBox">
+    <input id="habitInput" placeholder="Enter new habit">
+    <button onclick="addHabit()">Add Habit</button>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <h3>Completion: <span id="percent">0</span>%</h3>
+</div>
+
+<!-- HABIT LIST -->
+<ul id="habitList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
