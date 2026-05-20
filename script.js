@@ -1,6 +1,6 @@
 let habits = JSON.parse(localStorage.getItem("habits")) || [];
 
-// SAVE DATA
+// SAVE
 function save() {
     localStorage.setItem("habits", JSON.stringify(habits));
 }
@@ -9,7 +9,6 @@ function save() {
 function addHabit() {
 
     let input = document.getElementById("habitInput");
-
     let text = input.value.trim();
 
     if (!text) return;
@@ -28,85 +27,77 @@ function addHabit() {
 }
 
 // TOGGLE HABIT
-function toggle(index) {
+function toggle(i) {
 
     let today = new Date().toDateString();
+    let h = habits[i];
 
-    let habit = habits[index];
+    if (!h.done) {
 
-    if (!habit.done) {
+        h.done = true;
 
-        habit.done = true;
-
-        if (habit.lastDone === today) {
-            // already done today
-        } else {
-            habit.streak++;
-            habit.lastDone = today;
+        if (h.lastDone !== today) {
+            h.streak++;
+            h.lastDone = today;
         }
 
+        // 🎉 CONFETTI EFFECT
+        confetti();
+
     } else {
-        habit.done = false;
+        h.done = false;
     }
 
     save();
     render();
 }
 
-// DELETE HABIT
-function removeHabit(index) {
-    habits.splice(index, 1);
+// DELETE
+function del(i) {
+    habits.splice(i, 1);
     save();
     render();
 }
 
-// RESET DAILY (auto reset every refresh/day)
-function dailyReset() {
-
-    let today = new Date().toDateString();
-
-    habits.forEach(h => {
-
-        if (h.lastDone !== today) {
-            h.done = false;
-        }
-    });
-}
-
-// CALCULATE PERCENTAGE
+// STATS
 function updateStats() {
 
     let total = habits.length;
     let done = habits.filter(h => h.done).length;
 
-    let percent = total === 0 ? 0 : Math.round((done / total) * 100);
+    let percent = total ? Math.round((done / total) * 100) : 0;
 
-    document.getElementById("percent").innerText = percent;
+    document.getElementById("percent").innerText = percent + "%";
+
+    let maxStreak = Math.max(0, ...habits.map(h => h.streak));
+
+    document.getElementById("streakCount").innerText = maxStreak;
 }
 
 // RENDER
 function render() {
 
-    let list = document.getElementById("habitList");
+    let container = document.getElementById("habitList");
 
-    list.innerHTML = "";
+    container.innerHTML = "";
 
     habits.forEach((h, i) => {
 
-        list.innerHTML += `
-        <li>
-            ${h.done ? "✅" : "⬜"} ${h.name}
-            <br>
-            🔥 Streak: ${h.streak}
+        container.innerHTML += `
+        <div class="habit ${h.done ? "done" : "notdone"}">
 
-            <br><br>
+            <h3>
+                ${h.name}
+                ${h.streak >= 3 ? `<span class="badge">🔥 ${h.streak}</span>` : ""}
+            </h3>
 
             <button onclick="toggle(${i})">
                 ${h.done ? "Undo" : "Done"}
             </button>
 
-            <button onclick="removeHabit(${i})">Delete</button>
-        </li>
+            <button onclick="del(${i})">Delete</button>
+
+        </div>
         `;
     });
 
@@ -114,5 +105,4 @@ function render() {
 }
 
 // INIT
-dailyReset();
 render();

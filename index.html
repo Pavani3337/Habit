@@ -2,30 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Smart Habit Tracker</title>
+<title>Habit Tracker Pro</title>
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="container">
 
-<h1>🔥 Smart Habit Tracker</h1>
+<h1>🌈 Habit Tracker Pro</h1>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+    <div class="card">
+        <h2 id="percent">0%</h2>
+        <p>Completion</p>
+    </div>
+
+    <div class="card">
+        <h2 id="streakCount">0</h2>
+        <p>Max Streak 🔥</p>
+    </div>
+
+</div>
 
 <!-- ADD HABIT -->
 <div class="addBox">
-    <input id="habitInput" placeholder="Enter new habit">
-    <button onclick="addHabit()">Add Habit</button>
+    <input id="habitInput" placeholder="Enter new habit...">
+    <button onclick="addHabit()">+ Add</button>
 </div>
 
-<!-- STATS -->
-<div class="stats">
-    <h3>Completion: <span id="percent">0</span>%</h3>
-</div>
-
-<!-- HABIT LIST -->
-<ul id="habitList"></ul>
+<!-- HABITS -->
+<div id="habitList"></div>
 
 </div>
+
+<!-- CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script src="script.js"></script>
 </body>
